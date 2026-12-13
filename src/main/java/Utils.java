@@ -18,9 +18,12 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.Set;
 
 import javax.swing.BorderFactory;
 import javax.swing.JDialog;
@@ -121,6 +124,32 @@ class HelperFunctions {
 
         return common;
     }
+    public static List<String> getCleanSubjects_DeptSubMapping(Map<String, List<String>> map) {
+        List<String> unSubjects = map.getOrDefault("Subject", new ArrayList<>());
+        List<String> cleanSubs = new ArrayList<>();
+
+        for (String sub: unSubjects) {
+            if (sub.contains("{") && sub.endsWith("}")) {  // { } reserved for depts in subjects
+                int i = sub.indexOf("{");
+                String cleanSub = sub.substring(0, i).trim();
+                String[] depts = sub.substring(i + 1, sub.length() - 1).split(",");
+
+                for (String dept: depts) {
+                    String cleanDept = dept.trim();
+                    if (!cleanDept.isEmpty()) {
+                        AppBackend.dept_sub.computeIfAbsent(cleanDept, 
+                                k -> new HashSet<>())
+                                .add(cleanSub);
+                    }
+                }
+
+                cleanSubs.add(cleanSub);
+
+            }
+        }
+        
+        return cleanSubs;
+    } 
 
     public static void refreshSubjects() {
 

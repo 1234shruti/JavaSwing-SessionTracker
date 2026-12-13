@@ -4,14 +4,18 @@ import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 
 public class AppBackend {
-    static Map<String, List<String>> configMap = new LinkedHashMap<>();
+    public static Map<String, List<String>> configMap = new HashMap<>();
+    public static Map<String, Set<String>> dept_sub = new HashMap<>();
 
     protected void setupDatabase() {
         String localDbUrl = ConfigLoader.getLocalDBUrl();
