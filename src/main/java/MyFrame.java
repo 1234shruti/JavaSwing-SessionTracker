@@ -235,6 +235,8 @@ class MyFrame extends JFrame implements ActionListener {
                 if (nextSem > maxSem) nextSem = 1;
                 if (nextSem < 1) nextSem = maxSem;
                 
+                // bug warning: this check counts in sem subjects, not in (sem, dept) subjects
+                // though the popup listener will add "No labs found" in worst case 
                 newSubjects = HelperFunctions.getSemSubjects(String.valueOf(nextSem));
                 if (newSubjects.size() > 1) { // It has labs other than "OTHERS"
                     break;

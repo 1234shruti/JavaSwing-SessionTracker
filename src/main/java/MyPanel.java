@@ -11,6 +11,7 @@ class MyPanel extends JPanel {
     // added >
     JLabel labLabel; 
     JComboBox<String> labSub; 
+    JComboBox<String> deptCombo;
     JPanel Subject; 
     JButton syncRefresh; 
     JButton prevBtn, nextBtn; // added code
@@ -80,8 +81,17 @@ class MyPanel extends JPanel {
         AppBackend ab1 = new AppBackend();
         Map<String,String> stuData = ab1.getData(" ", USN.toUpperCase(), "");
         //
+
+        List<String> departments = HelperFunctions.getDepts();
+        String dept = stuData.getOrDefault("Department", "ALL");
+        deptCombo = new JComboBox<>(departments.toArray(new String[0]));
+        deptCombo.setMaximumRowCount(12); // Maximum items displayed before ScrollPane acts 
+        deptCombo.setSelectedItem("ALL");
+        deptCombo.setPreferredSize(new Dimension(80, 25)); // added code to limit width
+        subRow.add(deptCombo);
+
         String sem = stuData.getOrDefault("Sem", "1");
-        List<String> subjects = HelperFunctions.getSemSubjects(sem); //AppBackend.configMap.getOrDefault("Subject", new ArrayList<>());
+        List<String> subjects = HelperFunctions.getSubjects(sem, dept); //AppBackend.configMap.getOrDefault("Subject", new ArrayList<>());
         if (subjects.isEmpty()) subjects.add("No Labs Found");
 
         labSub = new JComboBox<>(subjects.toArray(new String[0]));
@@ -103,11 +113,15 @@ class MyPanel extends JPanel {
                 String USN = tf2.getText().toUpperCase();
                 String lastUSN = (String) tf2.getClientProperty("lastUSN");
                 String sem = "1";
+                String dept = (String)deptCombo.getSelectedItem();
                 
                 if (!USN.equals(lastUSN) && !USN.trim().isEmpty()) {
                     AppBackend ab1 = new AppBackend();
                     Map<String,String> stuData = ab1.getData(" ", USN, "");
                     sem = stuData.getOrDefault("Sem", null);
+                    dept = stuData.getOrDefault("Department", "ALL");
+                    deptCombo.setSelectedItem(dept);
+                    
                     tf2.putClientProperty("lastUSN", USN);
                 } else {
                     sem = null;
@@ -126,7 +140,7 @@ class MyPanel extends JPanel {
 
                 labLabel.setText("Lab (Sem " + sem + ") : ");
                 
-                List<String> subjects = HelperFunctions.getSemSubjects(sem);
+                List<String> subjects = HelperFunctions.getSubjects(sem, dept);
                 if (subjects.size() == 1 && subjects.get(0).equals("OTHERS")) {
                     subjects.add(0, "No Labs Found");
                 }

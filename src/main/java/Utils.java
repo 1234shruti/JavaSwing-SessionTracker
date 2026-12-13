@@ -91,6 +91,37 @@ class HelperFunctions {
         return filteredSubjects;
     } 
 
+    public static List<String> getSubjects(String sem, String dept) {
+
+        List<String> subjects = getSemSubjects(sem);
+
+        // design: combo + </> buttons (as sem cannot be set to ALL in this design)
+        if  ("ALL".equalsIgnoreCase(dept)) return new ArrayList<>(subjects);
+
+        List<String> filteredSubjects = new ArrayList<>();
+
+        String deptPtrn = "{" + dept + "}";  // Covention: { } reserved for depts 
+
+        for(String sub: subjects) {
+            if (sub.contains(deptPtrn)) {
+                filteredSubjects.add(sub);
+            }
+        }
+
+        filteredSubjects.add("OTHERS");
+
+        return filteredSubjects;
+    }
+
+    public static List<String> getDepts() {
+        List<String> depts = AppBackend.configMap.getOrDefault("Department", List.of());
+
+        List<String> common = new ArrayList<>(List.of("ALL"));
+        common.addAll(depts);
+
+        return common;
+    }
+
     public static void refreshSubjects() {
 
     }
