@@ -51,9 +51,9 @@ class MyPanel extends JPanel {
         this.setLayout(null);
         this.setPreferredSize(new Dimension(420,420));
         tf1 = new JTextField();
-        tf1.setBounds(130,120,150,25);
+        tf1.setBounds(130,120,170,25);
         tf2 = new JTextField();
-        tf2.setBounds(130,170,150,25);
+        tf2.setBounds(130,170,170,25);
         l1 = new JLabel("Name");
         l1.setBounds(130,95,150,30);
         l2 = new JLabel("USN");
@@ -62,9 +62,10 @@ class MyPanel extends JPanel {
         // added >
 
         //Subject = new JPanel(new FlowLayout(FlowLayout.LEFT,5,0));
-        Subject = new JPanel(new GridLayout(2, 1, 0, 2));
+        Subject = new JPanel(new BorderLayout(0, 12));
+        Subject.setBorder(BorderFactory.createEmptyBorder(10, 0, 0, 0));
 
-        JPanel subRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 0));
+        JPanel subRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 13, 0));
 
         // 1. Prev Button
         prevBtn = new JButton("<");
@@ -72,8 +73,11 @@ class MyPanel extends JPanel {
         prevBtn.setActionCommand("prev_sem");
         subRow.add(prevBtn);
 
-        labLabel = new JLabel("Lab: "); Subject.add(labLabel);
-        labLabel.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+        JPanel topRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        topRow.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+        labLabel = new JLabel("Lab : ");
+
+        labLabel.setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 0));
 
 
         //
@@ -88,7 +92,10 @@ class MyPanel extends JPanel {
         deptCombo.setMaximumRowCount(12); // Maximum items displayed before ScrollPane acts 
         deptCombo.setSelectedItem("ALL");
         deptCombo.setPreferredSize(new Dimension(80, 25)); // added code to limit width
-        subRow.add(deptCombo);
+        
+        topRow.add(deptCombo);
+        topRow.add(labLabel);
+        Subject.add(topRow, BorderLayout.NORTH);
 
         String sem = stuData.getOrDefault("Sem", "1");
         List<String> subjects = HelperFunctions.getSubjects(sem, dept); //AppBackend.configMap.getOrDefault("Subject", new ArrayList<>());
@@ -149,7 +156,6 @@ class MyPanel extends JPanel {
             @Override public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {}
             @Override public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {}
         });
-        // <- added code
 
         // labSub.actionPerformed(ee -> {});
 
@@ -161,13 +167,12 @@ class MyPanel extends JPanel {
         Subject.add(subRow);
 
         // Subject.setBounds(130, 205, 180, 30);
-        Subject.setBounds(80, 205, 340, 60); // fixed width to prevent wrapping
-        // < added
+        Subject.setBounds(80, 205, 340, 120); // fixed width to prevent wrapping
 
         // Refresh button
         syncRefresh = new JButton("\u27F3");
         syncRefresh.setActionCommand("sync_refresh");
-        syncRefresh.setBounds(280,290,50,25);
+        syncRefresh.setBounds(280,320,50,25);
         this.add(syncRefresh);
 
         l5 = new JLabel("LOGIN");
@@ -175,10 +180,10 @@ class MyPanel extends JPanel {
         l5.setFont(l5.getFont().deriveFont(Font.BOLD));
         l5.setFont(l5.getFont().deriveFont(30f));
         jb1 = new JButton("Submit");
-        jb1.setBounds(130,290,100,25);   // 220 -> 270 -> 290
+        jb1.setBounds(130,320,100,25);   // 220 -> 270 -> 290 -> 320
         jb1.setActionCommand("login_submit");
         jb2 = new JButton("Log In as Admin ?");
-        jb2.setBounds(130,350,150,25);   // 300 -> 330 -> 350
+        jb2.setBounds(130,380,150,25);   // 300 -> 330 -> 350 -> 380
         jb2.setBorderPainted(false);
         jb2.setContentAreaFilled(false);
         jb2.setForeground(Color.blue);
