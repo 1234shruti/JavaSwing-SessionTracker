@@ -119,7 +119,7 @@ class MyPanel extends JPanel {
                     AppBackend ab1 = new AppBackend();
                     Map<String,String> stuData = ab1.getData(" ", USN, "");
                     sem = stuData.getOrDefault("Sem", null);
-                    dept = stuData.getOrDefault("Department", "ALL");
+                    dept = stuData.getOrDefault("Department", dept);
                     deptCombo.setSelectedItem(dept);
                     
                     tf2.putClientProperty("lastUSN", USN);

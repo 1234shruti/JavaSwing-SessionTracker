@@ -136,7 +136,7 @@ public class CloudDatabaseUpload {
 				// If it's a new category, initialize an empty list 
 				map.computeIfAbsent(category, k -> {
 					return new ArrayList<>();
-				}).add(value);
+				}).add(value.toUpperCase());
 			}
 		} catch (SQLException e) {
 			System.err.println("Error loading configMap from local DB");

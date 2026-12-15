@@ -103,10 +103,10 @@ class HelperFunctions {
 
         List<String> filteredSubjects = new ArrayList<>();
 
-        String deptPtrn = "{" + dept + "}";  // Covention: { } reserved for depts 
+        Set<String> curDeptSubs = AppBackend.dept_sub.getOrDefault(dept, new HashSet<>());
 
         for(String sub: subjects) {
-            if (sub.contains(deptPtrn)) {
+            if (curDeptSubs.contains(sub)) {
                 filteredSubjects.add(sub);
             }
         }
@@ -128,24 +128,40 @@ class HelperFunctions {
         List<String> unSubjects = map.getOrDefault("Subject", new ArrayList<>());
         List<String> cleanSubs = new ArrayList<>();
 
+        List<String> allDepts = map.getOrDefault("Department", new ArrayList<>());
+
+        Map<String,String> deptCodes = AppBackend.deptCodes;
+
         for (String sub: unSubjects) {
+            String cleanSub = sub;
             if (sub.contains("{") && sub.endsWith("}")) {  // { } reserved for depts in subjects
                 int i = sub.indexOf("{");
-                String cleanSub = sub.substring(0, i).trim();
+                cleanSub = sub.substring(0, i).trim();
                 String[] depts = sub.substring(i + 1, sub.length() - 1).split(",");
 
                 for (String dept: depts) {
                     String cleanDept = dept.trim();
+                    // check if already encountered dept
+                    if (deptCodes.getOrDefault(cleanDept, null) == null) {
+                        for(String dep : allDepts) {
+                            if (dep.toUpperCase().contains(cleanDept.toUpperCase())) {
+                                deptCodes.put(cleanDept.toUpperCase(), dep.toUpperCase());
+                                
+                                break;
+                            }
+                        }
+                    }
+
+                    cleanDept = deptCodes.getOrDefault(cleanDept, cleanDept);
+                    
                     if (!cleanDept.isEmpty()) {
                         AppBackend.dept_sub.computeIfAbsent(cleanDept, 
                                 k -> new HashSet<>())
                                 .add(cleanSub);
                     }
                 }
-
-                cleanSubs.add(cleanSub);
-
             }
+            cleanSubs.add(cleanSub);
         }
         
         return cleanSubs;

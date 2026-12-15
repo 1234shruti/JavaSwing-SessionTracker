@@ -4,10 +4,7 @@ import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -16,6 +13,7 @@ import java.util.Set;
 public class AppBackend {
     public static Map<String, List<String>> configMap = new HashMap<>();
     public static Map<String, Set<String>> dept_sub = new HashMap<>();
+    public static Map<String,String> deptCodes = new HashMap<>();
 
     protected void setupDatabase() {
         String localDbUrl = ConfigLoader.getLocalDBUrl();
@@ -55,13 +53,16 @@ public class AppBackend {
         String batch = (usnNumber <= 30 || (usnNumber >= 60 && usnNumber <= 90)) ? "I" : "II";
 
         String deptCode = usn.substring(5, 7);
-        List<String> depts = configMap.get("Department");
 
-        String dept = new String();
-        for(String dep : depts) {
-            if (dep.toLowerCase().contains(deptCode.toLowerCase())) {
-                dept = dep;
-                break;
+        String dept = deptCodes.getOrDefault(deptCode.toUpperCase(), "ALL");
+        if ("ALL".equalsIgnoreCase(dept)) {
+            List<String> depts = configMap.getOrDefault("Department",null);
+            if (depts != null)
+            for(String dep : depts) {
+                if (dep.toLowerCase().contains(deptCode.toLowerCase())) {
+                    dept = dep;
+                    break;
+                }
             }
         }
 
