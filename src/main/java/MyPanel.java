@@ -1,6 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.util.List;
 import java.util.Map;
 
@@ -8,14 +9,12 @@ import java.util.Map;
 class MyPanel extends JPanel {
     JLabel l1,l2,l3,l4,l5;
 
-    // added >
     JLabel labLabel; 
     JComboBox<String> labSub; 
     JComboBox<String> deptCombo;
     JPanel Subject; 
     JButton syncRefresh; 
-    JButton prevBtn, nextBtn; // added code
-    // < added
+    JButton prevBtn, nextBtn;
 
     JButton jb1,jb2,jb3,jb4;
     JTextField tf1,tf2;
@@ -31,6 +30,9 @@ class MyPanel extends JPanel {
         l3.setBounds(130,95,150,30);
         tf3 = new JPasswordField(15);
         tf3.setBounds(130,120,150,30);
+        tf3.addActionListener(e -> {
+            jb3.doClick(); // enter clicks submit
+        });
         jb3 = new JButton("Submit");
         jb3.setBounds(130,170,150,30);
         jb3.setActionCommand("admin_submit");
@@ -50,16 +52,26 @@ class MyPanel extends JPanel {
         this.setName(pname);
         this.setLayout(null);
         this.setPreferredSize(new Dimension(420,420));
-        tf1 = new JTextField();
+        tf1 = new JTextField(); // Name
         tf1.setBounds(130,120,170,25);
-        tf2 = new JTextField();
+        tf2 = new JTextField(); // USN
         tf2.setBounds(130,170,170,25);
         l1 = new JLabel("Name");
         l1.setBounds(130,95,150,30);
         l2 = new JLabel("USN");
         l2.setBounds(130,145,150,30);
 
-        // added >
+        tf1.addActionListener(e -> {
+            tf2.requestFocusInWindow();
+        });
+
+        tf2.addActionListener(e -> {
+            if (labSub.isShowing() && !labSub.isPopupVisible()) {
+                labSub.requestFocusInWindow();
+                labSub.showPopup();
+            }
+        });
+
 
         //Subject = new JPanel(new FlowLayout(FlowLayout.LEFT,5,0));
         Subject = new JPanel(new BorderLayout(0, 12));
@@ -91,7 +103,7 @@ class MyPanel extends JPanel {
         deptCombo = new JComboBox<>(departments.toArray(new String[0]));
         deptCombo.setMaximumRowCount(12); // Maximum items displayed before ScrollPane acts 
         deptCombo.setSelectedItem("ALL");
-        deptCombo.setPreferredSize(new Dimension(80, 25)); // added code to limit width
+        deptCombo.setPreferredSize(new Dimension(80, 25));
         
         topRow.add(deptCombo);
         topRow.add(labLabel);
@@ -104,12 +116,11 @@ class MyPanel extends JPanel {
         labSub = new JComboBox<>(subjects.toArray(new String[0]));
         labSub.setMaximumRowCount(12); // Maximum items displayed before ScrollPane acts 
         labSub.setSelectedIndex(subjects.size()-1);
-        labSub.setPreferredSize(new Dimension(170, 25)); // added code to limit width
+        labSub.setPreferredSize(new Dimension(170, 25)); 
         subRow.add(labSub);
 
         final boolean[] isFiltering = {false};
         
-        // added code ->
         labSub.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
             @Override
             public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
@@ -158,6 +169,19 @@ class MyPanel extends JPanel {
         });
 
         // labSub.actionPerformed(ee -> {});
+        labSub.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (labSub.isPopupVisible()) {
+                    return;
+                }
+                int code = e.getKeyCode();
+
+                if (code == KeyEvent.VK_ENTER) {
+                    jb1.doClick();
+                }
+            }
+        });
 
         nextBtn = new JButton(">");
         nextBtn.setMargin(new Insets(0, 5, 0, 5));

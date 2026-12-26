@@ -129,8 +129,8 @@ class MyFrame extends JFrame implements ActionListener {
         p1.jb1.addActionListener(this);
         p1.jb2.addActionListener(this);
         p1.syncRefresh.addActionListener(this);
-        p1.prevBtn.addActionListener(this); // added code
-        p1.nextBtn.addActionListener(this); // added code
+        p1.prevBtn.addActionListener(this); 
+        p1.nextBtn.addActionListener(this);
         this.getContentPane().setLayout(new GridBagLayout());
         this.getContentPane().add(p1);
         this.setResizable(false);
