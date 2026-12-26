@@ -105,6 +105,9 @@ Session Tracker is the **client-side** component of a two-part distributed syste
 git clone -b v2 https://github.com/mohammedrayyan12/JavaSwing-SessionTracker.git
 cd JavaSwing-SessionTracker
 
+# Compile and run
+./gradlew runApp
+
 # Build the fat JAR
 ./gradlew shadowJar
 
@@ -113,8 +116,10 @@ java -jar build/libs/JavaSwing-SessionTracker-all.jar
 ```
 
 **Windows users:**
-```bat
-gradlew.bat shadowJar
+```bash
+# Use gradlew.bat instead
+.\gradlew.bat runApp
+.\gradlew.bat shadowJar
 java -jar build/libs/JavaSwing-SessionTracker-all.jar
 ```
 
@@ -219,11 +224,11 @@ JavaSwing-SessionTracker/
 
 ## 🤝 Contributing
 
-Contributions are welcome!
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on branching, commit conventions, and submitting a pull request.
 
 1. **Fork** the repository
 2. **Create** a feature branch: `git checkout -b feature/YourFeature`
-3. **Commit** your changes: `git commit -m 'feat: add YourFeature'`
+3. **Commit** your changes: following [Conventional Commits](https://www.conventionalcommits.org/) (for example, `feat: add feature name`).
 4. **Push** to your branch: `git push origin feature/YourFeature`
 5. **Open** a Pull Request
 
