@@ -9,6 +9,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -128,8 +129,8 @@ class MyFrame extends JFrame implements ActionListener {
         p1.jb1.addActionListener(this);
         p1.jb2.addActionListener(this);
         p1.syncRefresh.addActionListener(this);
-        p1.prevBtn.addActionListener(this); // added code
-        p1.nextBtn.addActionListener(this); // added code
+        p1.prevBtn.addActionListener(this); 
+        p1.nextBtn.addActionListener(this);
         this.getContentPane().setLayout(new GridBagLayout());
         this.getContentPane().add(p1);
         this.setResizable(false);
@@ -168,6 +169,9 @@ class MyFrame extends JFrame implements ActionListener {
             String Username = p1.tf1.getText().trim();
             String USN = p1.tf2.getText();
             String sub = p1.labSub.getSelectedItem().toString();
+            if (sub.equalsIgnoreCase("No labs found")) {
+                sub = "OTHERS";
+            }
             if(ValueCheck(USN,Username)) {
                 AppBackend ab1 = new AppBackend();
                 Map<String,String> stuData = ab1.getData(Username, USN.toUpperCase(), sub);
@@ -210,13 +214,14 @@ class MyFrame extends JFrame implements ActionListener {
         }
 
         // Filter subjects and change Title (Lab (Sem x) :)
-        // added code ->
         else if ("prev_sem".equals(cmd) || "next_sem".equals(cmd)) {
             int maxSem = 8;
             int step = "next_sem".equals(cmd) ? 1 : -1;
 
             String USN = p1.tf2.getText().toUpperCase();
             p1.tf2.putClientProperty("lastUSN", USN);
+
+            String selectedDept = p1.deptCombo.getSelectedItem().toString();
             
             int currentSem = 1;
             String labelText = p1.labLabel.getText();
@@ -235,18 +240,20 @@ class MyFrame extends JFrame implements ActionListener {
                 if (nextSem > maxSem) nextSem = 1;
                 if (nextSem < 1) nextSem = maxSem;
                 
-                newSubjects = HelperFunctions.getSemSubjects(String.valueOf(nextSem));
+                newSubjects = HelperFunctions.getSubjects(String.valueOf(nextSem), selectedDept);
                 if (newSubjects.size() > 1) { // It has labs other than "OTHERS"
                     break;
                 }
             }
-            currentSem = nextSem;
 
-            p1.labLabel.setText("Lab (Sem " + currentSem + ") : ");
+            if (currentSem != nextSem) {
+                currentSem = nextSem;
 
-            p1.labSub.setSelectedItem("OTHERS");
+                p1.labLabel.setText("Lab (Sem " + currentSem + ") : ");
+
+                p1.labSub.setSelectedItem("OTHERS");
+            }
         }
-        // <- added code
     }
     public static boolean ValueCheck(String usn,String name) {
         if(usn.isEmpty() || name.isEmpty() || usn.length() != 10)

@@ -119,7 +119,10 @@ public class CloudDatabaseUpload {
     }    
     
     protected static Map<String, List<String>> loadConfigMap(String JDBC_URL_local) {
-		Map<String, List<String>> map = new LinkedHashMap<>(); // preserves the order of categories
+		// Map<String, List<String>> map = new LinkedHashMap<>(); // preserves the order of categories
+		Map<String, List<String>> map = new HashMap<>();
+
+
 		String confTable = ConfigLoader.config.getProperty("CONFIGURATION_TABLE");
 		
 		try (Connection conn = DriverManager.getConnection(JDBC_URL_local);
@@ -133,14 +136,14 @@ public class CloudDatabaseUpload {
 				// If it's a new category, initialize an empty list 
 				map.computeIfAbsent(category, k -> {
 					return new ArrayList<>();
-				});
-				
-				map.get(category).add(value);
+				}).add(value.toUpperCase());
 			}
 		} catch (SQLException e) {
 			System.err.println("Error loading configMap from local DB");
 			e.printStackTrace();
 		}
+
+        map.put("Subject", HelperFunctions.getCleanSubjects_DeptSubMapping(map));
 		return map;
 	}
 
