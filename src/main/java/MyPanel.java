@@ -107,9 +107,13 @@ class MyPanel extends JPanel {
                 if (!USN.equals(lastUSN) && !USN.trim().isEmpty()) {
                     AppBackend ab1 = new AppBackend();
                     Map<String,String> stuData = ab1.getData(" ", USN, "");
-                    sem = stuData.getOrDefault("Sem", "1");
+                    sem = stuData.getOrDefault("Sem", null);
                     tf2.putClientProperty("lastUSN", USN);
                 } else {
+                    sem = null;
+                }
+
+                if (sem == null) {
                     String currentLabel = labLabel.getText();
                     if (currentLabel.contains("Sem")) {
                         try { 

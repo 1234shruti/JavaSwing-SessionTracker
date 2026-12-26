@@ -214,6 +214,9 @@ class MyFrame extends JFrame implements ActionListener {
         else if ("prev_sem".equals(cmd) || "next_sem".equals(cmd)) {
             int maxSem = 8;
             int step = "next_sem".equals(cmd) ? 1 : -1;
+
+            String USN = p1.tf2.getText().toUpperCase();
+            p1.tf2.putClientProperty("lastUSN", USN);
             
             int currentSem = 1;
             String labelText = p1.labLabel.getText();
