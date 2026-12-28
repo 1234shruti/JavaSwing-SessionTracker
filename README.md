@@ -37,33 +37,72 @@ Session Tracker is the **client-side** component of a two-part distributed syste
 
 ---
 
-## 🖼️ Screenshots
+## Application Screenshots
 
-### Student Login Screen
-> Appears automatically on Windows startup — students enter Name, USN, and select their lab.
+### Student Login and Subject Selection
 
-![Full-screen Login View](images/screenshot-login.png)
+<table>
+  <tr>
+    <td align="center">
+      <img src="images/1-Login%20page.png" alt="Student login page" width="420"><br>
+      <b>Student Login</b>
+    </td>
+    <td align="center">
+      <img src="images/2-Login%20with%20details.png" alt="Login form with student details" width="420"><br>
+      <b>Login Form with Details</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="images/3-Subject%20selection.png" alt="Subject code selection dropdown" width="420"><br>
+      <b>Subject Selection</b>
+    </td>
+    <td align="center">
+      <img src="images/4-Confirmation%20popup.png" alt="Student details confirmation dialog" width="420"><br>
+      <b>Confirmation Dialog</b>
+    </td>
+  </tr>
+</table>
 
-<details>
-<summary>🔍 View zoomed-in form details</summary>
-<br>
+### Editing Student Details
 
-![Zoomed Login Form](images/login-form-zoomed.png)
+<table>
+  <tr>
+    <td align="center">
+      <img src="images/5-Edit%20sem.png" alt="Semester selection in confirmation dialog" width="420"><br>
+      <b>Edit Semester</b>
+    </td>
+    <td align="center">
+      <img src="images/6-Edit%20batch.png" alt="Batch selection in confirmation dialog" width="420"><br>
+      <b>Edit Batch</b>
+    </td>
+  </tr>
+</table>
 
-</details>
+### Admin Login and Validation
 
-### Admin Login
-> Password-protected admin access for managing student records directly from the client.
-
-![Admin Login](images/screenshot-admin-login.png)
-
-### Edit Student Record
-> Admin panel to view and edit student details including Batch, Department, Lab, Semester, Subject, and System Number.
-
-![Edit Student](images/screenshot-edit-student.png)
-
----
-
+<table>
+  <tr>
+    <td align="center">
+      <img src="images/7-admin%20login.png" alt="Admin login page" width="420"><br>
+      <b>Admin Login</b>
+    </td>
+    <td align="center">
+      <img src="images/8-Invalid%20input.png" alt="Invalid input validation message" width="420"><br>
+      <b>Invalid Input</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="images/9-Wrong%20password.png" alt="Wrong password validation message" width="420"><br>
+      <b>Incorrect Password</b>
+    </td>
+    <td align="center">
+      <img src="images/installer.png" alt="SessionTracker installer configuration screen" width="420"><br>
+      <b>Application Installer</b>
+    </td>
+  </tr>
+</table>
 ## ✨ Features
 
 - 🚀 **Auto-starts on Windows boot** via startup registry or Task Scheduler
