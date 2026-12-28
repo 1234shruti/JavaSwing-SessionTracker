@@ -160,7 +160,7 @@ After the build completes, execute:
 java -jar build/libs/JavaSwing-SessionTracker-all.jar
 ```
 
-**Note:** The automatic startup and background shutdown detection features require additional Windows configuration. Refer to the [Auto-Start & Background Service Setup](#-auto-start--background-service-setup) section for details.
+**Note:** The automatic startup and background shutdown detection features require additional Windows configuration. Refer to the [Auto-Start & Background Service Setup](#background-windows-service-shutdown-detection) section for details.
 
 
 ## ⚙️ Configuration & Database
@@ -219,7 +219,7 @@ Alternatively, add a shortcut to the Windows Startup folder:
 
 ### Background Windows Service (Shutdown Detection)
 
-A separate Windows service must be installed to capture the logout/shutdown time. Refer to the service setup documentation included in the repository. The service writes the shutdown timestamp to the local SQLite database when a system shutdown event is detected.
+A separate [Windows service](https://github.com/CodingMirage/JavaSwing-SessionTracker#step-3--install-inno-setup) must be installed to capture the logout/shutdown time. Refer to the [parent project](https://github.com/CodingMirage/JavaSwing-SessionTracker) for Windows setup details. The service writes the shutdown timestamp to the local SQLite database when a system shutdown event is detected.
 
 ---
 
