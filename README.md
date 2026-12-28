@@ -75,11 +75,7 @@ This repository is the **client-side module** of the broader [DigiLogBook](https
 
 The application operates on a strict event-driven lifecycle to ensure accuracy and minimal footprint.
 
-<div align="center">
-  <img src="images/1-Login page.png" alt="USN Decoding Logic" width="65%" />
-  <br/>
-  <sub>Login on System boot</sub>
-</div>
+
 
 
 ### Step-by-Step Breakdown
@@ -168,13 +164,7 @@ And automatically derives:
 - **Department** — from the alphabetic department code (`CS`, `EC`, etc.)
 - **Batch** — from the enrollment year digits
 
-<div align="center">
-  <img src="images/4-Confirmation popup.png" alt="USN Decoding Logic" width="65%" />
-  <br/>
-  <sub>Automatic metadata extraction from the student's USN</sub>
-</div>
 
----
 
 ## 🗂 Project Structure
 
@@ -272,28 +262,82 @@ When run on a target machine:
 2. The installer patches `config.properties` automatically
 3. `install.bat` executes silently to register the Windows Service
 
-<div align="center">
-  <img src="images/installer.png" alt="Installer Screenshot" width="60%" />
-  <br/>
-  <sub>Inno Setup installer — configure once, deploy across all lab machines</sub>
-</div>
 
 > [!TIP]
 > If you encounter issues during configuration or compilation, please [open an issue](../../issues) in this repository.
 
 ---
 
-## 🖼 Screenshots
 
-<div align="center">
 
-| Login Prompt | Admin Login |
-|:---:|:---:|
-| <img src="images/2-Login with details.png" alt="Login UI" width="400"/> | <img src="images/7-admin login.png" alt="Admin Login" width="400"/> |
 
-</div>
+## 🖼️ Application Screenshots
 
----
+### Student Login and Subject Selection
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="images/1-Login%20page.png" alt="Student login page" width="400"><br>
+      <b>Student Login</b>
+    </td>
+    <td align="center">
+      <img src="images/2-Login%20with%20details.png" alt="Login form with student details" width="400"><br>
+      <b>Login with Details</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="images/3-Subject%20selection.png" alt="Subject selection dropdown" width="400"><br>
+      <b>Subject Selection</b>
+    </td>
+    <td align="center">
+      <img src="images/4-Confirmation%20popup.png" alt="Student details confirmation popup" width="400"><br>
+      <b>Confirmation Popup</b>
+    </td>
+  </tr>
+</table>
+
+### Editing Student Details
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="images/5-Edit%20sem.png" alt="Semester selection" width="400"><br>
+      <b>Edit Semester</b>
+    </td>
+    <td align="center">
+      <img src="images/6-Edit%20batch.png" alt="Batch selection" width="400"><br>
+      <b>Edit Batch</b>
+    </td>
+  </tr>
+</table>
+
+### Admin Login and Validation
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="images/7-admin%20login.png" alt="Admin login page" width="400"><br>
+      <b>Admin Login</b>
+    </td>
+    <td align="center">
+      <img src="images/8-Invalid%20input.png" alt="Invalid input validation" width="400"><br>
+      <b>Invalid Input</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="images/9-Wrong%20password.png" alt="Wrong password validation" width="400"><br>
+      <b>Wrong Password</b>
+    </td>
+    <td align="center">
+      <img src="images/installer.png" alt="SessionTracker installer" width="400"><br>
+      <b>Application Installer</b>
+    </td>
+  </tr>
+</table>
+
 
 ## 🔮 Roadmap
 
